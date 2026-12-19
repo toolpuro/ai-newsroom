@@ -10,7 +10,7 @@ Checked by hand for each release. The CI licence job checks the base install.
 | Inter font | system package `fonts-inter` | SIL OFL 1.1 | Text (falls back to DejaVu Sans) |
 | kokoro | 0.7.16 | Apache-2.0 | `--tts kokoro` only |
 | Kokoro-82M weights | downloaded on first use | Apache-2.0 | `--tts kokoro` only |
-| PyTorch, misaki, transformers, numpy, scipy | via kokoro | BSD / Apache-2.0 / MIT | `--tts kokoro` only |
+| PyTorch 2.8.0, transformers 4.57.6, misaki, numpy, scipy | via kokoro | BSD / Apache-2.0 / MIT | `--tts kokoro` only |
 | espeak-ng | system package | GPL-3.0 | Pronouncing unknown words with `--tts kokoro` |
 
 espeak-ng (GPL) is used only as a separate system program by the optional TTS step and is not
