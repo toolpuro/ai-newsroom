@@ -7,7 +7,12 @@ writing, narration, graphics and rendering are done by AI agents on GitHub Actio
 every change to the system. This repository explains how that works and contains a small, clean
 re-implementation of its core ideas. It is not a copy of the production code.
 
-<!-- Hero GIF: 8–10 s from out/sample-0001-landscape.mp4, added at release. -->
+<p>
+  <img src="docs/media/demo.gif" width="560" alt="Landscape sample: list items light up as the narrator says them">
+  <img src="docs/media/demo-portrait.gif" width="158" alt="Portrait sample: a number appears as it is spoken">
+</p>
+
+*The sample edition in both formats. Each item appears on the word that introduces it.*
 
 ## Quick start (about a minute, no API keys)
 
