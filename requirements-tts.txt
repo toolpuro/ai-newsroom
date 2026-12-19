@@ -1,3 +1,7 @@
 # Local narration with Kokoro-82M (Apache-2.0). Needs Python 3.10-3.12 (kokoro 0.7.16 pins numpy 1.26.4).
 # The first run downloads the model weights from Hugging Face; later runs work offline.
+# torch and transformers are pinned: newer torch (2.16) removed torch.jit.script, which a
+# kokoro dependency (curated-transformers, via misaki/spaCy) still uses.
 kokoro==0.7.16
+torch==2.8.0
+transformers==4.57.6
