@@ -1,0 +1,38 @@
+# Builds the sample edition with real local narration (Kokoro) and uploads the videos.
+# Manual or weekly. Uses no secrets and publishes nothing: the result is a workflow artifact.
+name: Sample edition
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4          # pin to a full commit SHA before going public
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-inter espeak-ng
+      - name: Install (CPU-only PyTorch keeps the download small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -r requirements-tts.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-0.7.16
+      - run: python -m newsroom build examples/sample-edition.json --tts kokoro --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-edition
+          path: |
+            out/*.mp4
+            out/*.json
+          retention-days: 14

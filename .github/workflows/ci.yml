@@ -1,0 +1,44 @@
+# Tests, secret scan and a quick sample render on every push and pull request.
+# Uses no secrets. Never switch to pull_request_target.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4          # pin to a full commit SHA before going public
+      - uses: actions/setup-python@v5      # pin to a full commit SHA before going public
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-inter
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -t . -v
+
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2  # pin to a full commit SHA before going public
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  licences:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pip-licenses
+      - name: Only permissive licences in the base install
+        run: pip-licenses --partial-match --allow-only "MIT;Apache;BSD;ISC;PSF;Python Software Foundation;HPND;MIT-CMU"

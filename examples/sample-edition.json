@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "edition": "sample-0001",
+  "title": "ai-newsroom sample edition",
+  "language": "en",
+  "stories": [
+    {
+      "id": "s1",
+      "headline": "How this sample news video is built",
+      "sources": [{"name": "ai-newsroom documentation", "url": "https://github.com/toolpuro/ai-newsroom"}]
+    },
+    {
+      "id": "s2",
+      "headline": "Kokoro-82M: open-weight speech that runs on a CPU",
+      "sources": [{"name": "Kokoro-82M model card", "url": "https://huggingface.co/hexgrad/Kokoro-82M"}]
+    }
+  ],
+  "segments": [
+    {"story": "s1", "text": "Good morning, and welcome to the ai-newsroom sample. This short edition explains how an automated news video is made."},
+    {"story": "s1", "text": "Everything starts with one editorial file. An AI writer chooses the stories, checks each claim against a primary source, and writes the script. The file is then validated before anything else runs."},
+    {"story": "s2", "text": "The narration in this example comes from Kokoro, an open-weight speech model with 82 million parameters. It runs on an ordinary processor, without a paid service."},
+    {"story": "s1", "text": "Next comes the storyboard. Every graphic is tied to the exact words that introduce it, so a number appears when it is spoken. If an anchor cannot be found, the build stops instead of guessing."},
+    {"story": "s1", "text": "Finally, FFmpeg turns the stills and the audio into a video, in landscape and in portrait. Thanks for watching."}
+  ],
+  "scenes": [
+    {"type": "title", "anchor": "Good morning", "title": "How an automated news video is made",
+     "subtitle": "A sample edition built entirely from this repository"},
+    {"type": "bullets", "anchor": "Everything starts", "title": "Step 1: one editorial file", "story": "s1", "source": 0,
+     "items": [
+       {"anchor": "chooses the stories", "label": "Pick the stories"},
+       {"anchor": "checks each claim", "label": "Verify every claim", "detail": "Against a primary source, not an aggregator"},
+       {"anchor": "writes the script", "label": "Write the script"},
+       {"anchor": "is then validated", "label": "Validate before anything runs"}
+     ]},
+    {"type": "metric", "anchor": "The narration in this example", "title": "Step 2: local narration", "story": "s2", "source": 0,
+     "metric": {"value": "82", "unit": "million parameters", "qualifier": "exact", "anchor": "82 million parameters",
+                "caption": "Kokoro-82M, open weights under Apache-2.0"}},
+    {"type": "timeline", "anchor": "Next comes the storyboard", "title": "Step 3: words drive the graphics", "story": "s1", "source": 0,
+     "items": [
+       {"anchor": "the exact words", "label": "Anchor", "detail": "Each graphic names its spoken words"},
+       {"anchor": "a number appears", "label": "Reveal", "detail": "It appears as it is said"},
+       {"anchor": "the build stops", "label": "Fail safe", "detail": "No match, no video"}
+     ]},
+    {"type": "end", "anchor": "Finally, FFmpeg", "title": "Step 4: render in two formats",
+     "subtitle": "1920×1080 for long-form, 1080×1920 for Shorts"}
+  ]
+}
