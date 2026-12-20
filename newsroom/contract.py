@@ -4,9 +4,12 @@ The editorial JSON is the only thing an AI writer produces. Everything after it 
 code. Validation fails loudly instead of guessing: a contract error stops the build.
 """
 import json
+import re
 from urllib.parse import urlparse
 
 from .text import find_all, norm_words
+
+from .motion import STYLES
 
 SCENE_TYPES = {"title", "bullets", "metric", "timeline", "end"}
 LIMITS = {"title": 60, "headline": 90, "label": 40, "detail": 70, "edition_title": 80}
@@ -50,6 +53,8 @@ def validate(edition):
         p.append("schema_version must be 1")
     for key in ("edition", "title", "language"):
         need(edition, key, "edition")
+    if isinstance(edition.get("edition"), str) and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", edition["edition"]):
+        p.append("Use a simple edition ID starting with a letter or digit")
     short(edition.get("title"), "edition_title", "edition.title")
 
     stories = {}
@@ -99,6 +104,8 @@ def validate(edition):
             continue
         anchor(sc.get("anchor"), w)
         need(sc, "title", w)
+        if "illustration" in sc and (sc["type"] != "title" or sc["illustration"] not in STYLES):
+            p.append(f"{w}: use signal, growth or orbit on title scenes only")
         short(sc.get("title"), "title", f"{w}.title")
         if sc["type"] in ("bullets", "timeline", "metric") and sc.get("story") not in stories:
             p.append(f"{w}: a {sc['type']} scene must name a known story (got {sc.get('story')!r})")

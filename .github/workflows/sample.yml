@@ -1,9 +1,15 @@
 # Builds the sample edition with real local narration (Kokoro) and uploads the videos.
 # Manual or weekly. Uses no secrets and publishes nothing: the result is a workflow artifact.
-name: Sample edition
+name: Generate demo video
 
 on:
   workflow_dispatch:
+    inputs:
+      edition:
+        description: Choose a script
+        type: choice
+        default: ai-news
+        options: [ai-news, business, lesson, sample-edition]
   schedule:
     - cron: "17 6 * * 1"
 
@@ -28,7 +34,15 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: kokoro-0.7.16
-      - run: python -m newsroom build examples/sample-edition.json --tts kokoro --out out
+      - name: Render both formats
+        env:
+          EDITION: ${{ inputs.edition || 'sample-edition' }}
+        run: |
+          case "$EDITION" in
+            ai-news|business|lesson|sample-edition) ;;
+            *) exit 1 ;;
+          esac
+          python -m newsroom build "examples/$EDITION.json" --tts kokoro --out out
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sample-edition
