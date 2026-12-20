@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "edition": "ai-news",
+  "title": "AI News",
+  "language": "en",
+  "stories": [
+    {
+      "id": "s1",
+      "headline": "A voice on a laptop",
+      "sources": [
+        {
+          "name": "Kokoro model card",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "story": "s1",
+      "text": "Can a laptop read the news aloud?"
+    },
+    {
+      "story": "s1",
+      "text": "Kokoro turns text into speech."
+    },
+    {
+      "story": "s1",
+      "text": "The model runs locally after download."
+    },
+    {
+      "story": "s1",
+      "text": "Listen for the difference."
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "title": "A voice on a laptop",
+      "anchor": "Can a laptop read the news aloud?",
+      "illustration": "signal"
+    },
+    {
+      "type": "bullets",
+      "title": "AI News",
+      "anchor": "Kokoro turns text into speech.",
+      "story": "s1",
+      "source": 0,
+      "items": [
+        {
+          "anchor": "Kokoro turns text into speech.",
+          "label": "Kokoro turns text into speech."
+        },
+        {
+          "anchor": "The model runs locally after download.",
+          "label": "The model runs locally after download."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Listen for the difference.",
+      "anchor": "Listen for the difference."
+    }
+  ]
+}

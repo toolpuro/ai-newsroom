@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 
+from . import motion
 from PIL import Image, ImageDraw, ImageFont
 
 FPS = 25
@@ -68,7 +69,7 @@ class Canvas:
         return int(v * self.u)
 
     def frame(self, sb, state):
-        scene_i, n_items, metric_on, cap_i, word_i = state
+        scene_i, n_items, metric_on, cap_i, word_i, phase = state
         img = self.base.copy()
         d = ImageDraw.Draw(img)
         scenes = sb["scenes"]
@@ -98,6 +99,8 @@ class Canvas:
                 y += self.s(48)
         y += self.s(50)
 
+        if phase is not None and y + self.s(180) < self.H * .76:
+            motion.draw(d, sc["illustration"], phase, mx, y, self.u, ACCENT, DIM)
         items = sc["items"]
         if sc["type"] == "bullets" or (sc["type"] == "timeline" and self.portrait):
             for k, it in enumerate(items):
@@ -189,7 +192,10 @@ def _state_at(sb, timings, t):
     word_i = next((k for k in range(len(timings) - 1, -1, -1) if timings[k]["start"] <= t), None)
     if cap_i is None:
         word_i = None
-    return (si, n_items, metric_on, cap_i, word_i)
+    phase = None
+    if sc.get("illustration") in motion.STYLES:
+        phase = min(motion.STEPS, int((t - sc["start"]) * 12))
+    return (si, n_items, metric_on, cap_i, word_i, phase)
 
 
 def render(edition, sb, timings, wav, out_path, fmt="landscape", workdir=None):
@@ -201,6 +207,8 @@ def render(edition, sb, timings, wav, out_path, fmt="landscape", workdir=None):
     times = {0.0, sb["duration"]}
     for sc in sb["scenes"]:
         times.add(sc["start"])
+        if sc.get("illustration") in motion.STYLES:
+            times.update(sc["start"] + k / 12 for k in range(1, motion.STEPS + 1))
         times.update(it["start"] for it in sc["items"])
         if sc["type"] == "metric":
             times.add(sc["metric"]["start"])

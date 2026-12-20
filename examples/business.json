@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "edition": "business",
+  "title": "Business briefing",
+  "language": "en",
+  "stories": [
+    {
+      "id": "s1",
+      "headline": "The Friday bottleneck",
+      "sources": [
+        {
+          "name": "Fictional example",
+          "url": "https://github.com/toolpuro/ai-newsroom"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "story": "s1",
+      "text": "Imagine a small delivery team."
+    },
+    {
+      "story": "s1",
+      "text": "Orders doubled on Friday."
+    },
+    {
+      "story": "s1",
+      "text": "Packing took an extra hour."
+    },
+    {
+      "story": "s1",
+      "text": "Next week, test a second shift."
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "title": "The Friday bottleneck",
+      "anchor": "Imagine a small delivery team.",
+      "illustration": "growth"
+    },
+    {
+      "type": "bullets",
+      "title": "Business briefing",
+      "anchor": "Orders doubled on Friday.",
+      "story": "s1",
+      "source": 0,
+      "items": [
+        {
+          "anchor": "Orders doubled on Friday.",
+          "label": "Orders doubled on Friday."
+        },
+        {
+          "anchor": "Packing took an extra hour.",
+          "label": "Packing took an extra hour."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Next week, test a second shift.",
+      "anchor": "Next week, test a second shift."
+    }
+  ]
+}

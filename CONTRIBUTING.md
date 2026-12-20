@@ -12,3 +12,7 @@ so replies can take a few days.
   under CC BY 4.0.
 
 Please don't include API keys, personal data or media you don't have the rights to.
+
+## Reviewing a change
+
+Run `python -m unittest discover -s tests -t . -v` with FFmpeg and ffprobe available. Check for skipped tests. For graphics, render `python -m newsroom build examples/lesson.json --out out` and inspect both layouts at the start, during motion and at the final caption. Include the commands and platform in your pull request. Use fictional data and synthetic or cleared audio in examples.

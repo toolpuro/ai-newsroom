@@ -47,11 +47,16 @@ def build(edition, timings, duration):
             s["source_name"] = story["sources"][sc["source"]]["name"]
         scenes.append(s)
     order = sorted(range(len(scenes)), key=lambda k: scenes[k]["start"])
-    if order != list(range(len(scenes))):
+    if order != list(range(len(scenes))) or len({s["start"] for s in scenes}) != len(scenes):
         raise StoryboardError("scenes must be listed in the order they are spoken")
     scenes[0]["start"] = 0.0
     for a, b in zip(scenes, scenes[1:] + [None]):
         a["end"] = b["start"] if b else duration
+        if a["type"] == "metric" and not a["start"] <= a["metric"]["start"] < a["end"]:
+            raise StoryboardError("metric is spoken outside its scene")
+        starts = [item["start"] for item in a["items"]]
+        if starts != sorted(set(starts)):
+            raise StoryboardError("items must follow spoken order with distinct anchors")
         for it in a["items"]:
             if not a["start"] <= it["start"] < a["end"]:
                 raise StoryboardError(f"item \"{it['label']}\" is spoken outside its scene")

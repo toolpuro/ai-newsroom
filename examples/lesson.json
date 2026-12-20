@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "edition": "lesson",
+  "title": "Science lesson",
+  "language": "en",
+  "stories": [
+    {
+      "id": "s1",
+      "headline": "Why do satellites stay up?",
+      "sources": [
+        {
+          "name": "NASA Space Place",
+          "url": "https://spaceplace.nasa.gov/what-is-an-orbit/en/"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "story": "s1",
+      "text": "A satellite is always falling."
+    },
+    {
+      "story": "s1",
+      "text": "Gravity pulls it toward Earth."
+    },
+    {
+      "story": "s1",
+      "text": "Sideways speed carries it forward."
+    },
+    {
+      "story": "s1",
+      "text": "Together they keep it in orbit."
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "title": "Why do satellites stay up?",
+      "anchor": "A satellite is always falling.",
+      "illustration": "orbit"
+    },
+    {
+      "type": "bullets",
+      "title": "Science lesson",
+      "anchor": "Gravity pulls it toward Earth.",
+      "story": "s1",
+      "source": 0,
+      "items": [
+        {
+          "anchor": "Gravity pulls it toward Earth.",
+          "label": "Gravity pulls it toward Earth."
+        },
+        {
+          "anchor": "Sideways speed carries it forward.",
+          "label": "Sideways speed carries it forward."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Together they keep it in orbit.",
+      "anchor": "Together they keep it in orbit."
+    }
+  ]
+}
